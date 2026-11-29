@@ -6,17 +6,17 @@
 #include <random>
 #include "Common/types.h"
 
+struct Track
+{
+    std::string track_name = "";
+    std::string track_artist = "";
+    std::string apic = "";
+    std::filesystem::path path_to_track = "";
+};
+
 namespace Core{
     class PlayerQueue
     {
-        struct Track
-        {
-            std::string track_name = "";
-            std::string track_artist = "";
-            std::string apic = "";
-            std::filesystem::path path_to_track = "";
-        };
-
         u64 current_track = 0;
         std::mt19937 gen;
         void fitString(std::string& string);
@@ -32,9 +32,6 @@ namespace Core{
             int setRandomTrack();
             u64 currentIndex();
             std::filesystem::path selectTrack();
-            std::string getCurrentTrackName();
-            std::string getCurrentTrackArtist();
-            std::string getCurrentTrackApic();
-        
+            const struct Track* getCurrentTrack();
     };
 }

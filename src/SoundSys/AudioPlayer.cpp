@@ -6,7 +6,6 @@ namespace SoundSys{
         SDL_Init(SDL_INIT_AUDIO);
         buffer.clear();
         //buffer = nullptr;
-
     }
 
     AudioPlayer::~AudioPlayer()

@@ -2,11 +2,12 @@
 #include <fstream>
 #include "Libraries/ID3Reader.hpp"
 #include "Libraries/RIFFReader.hpp"
-#include <algorithm>
+//#include <algorithm>
 
 namespace Core{
     void PlayerQueue::fillQueue(const std::string& entry)
     {
+        track_queue.clear();
         std::vector<u8> inner_buffer;
         std::ifstream file;
         std::string name = "";
@@ -31,8 +32,8 @@ namespace Core{
                 if(reader.read_buf_apic((void*)inner_buffer.data(), apic) == 0)
                     apic = "";
 
-                this->fitString(name);
-                this->fitString(artist);
+                fitString(name);
+                fitString(artist);
 
                 track_queue.push_back({name, artist, apic, std::filesystem::path(it)});
             }
@@ -45,8 +46,8 @@ namespace Core{
                     artist = "Unknown";
 
                 apic = "";
-                this->fitString(name);
-                this->fitString(artist);
+                fitString(name);
+                fitString(artist);
 
                 track_queue.push_back({name, artist, apic, std::filesystem::path(it)});
             }
@@ -138,18 +139,8 @@ namespace Core{
         }
     }
 
-    std::string PlayerQueue::getCurrentTrackName()
+     const struct Track* PlayerQueue::getCurrentTrack()
     {
-        return track_queue[this->current_track].track_name;
-    }
-
-    std::string PlayerQueue::getCurrentTrackArtist()
-    {
-        return track_queue[this->current_track].track_artist;
-    }
-
-    std::string PlayerQueue::getCurrentTrackApic()
-    {
-        return track_queue[this->current_track].apic;
+        return &track_queue[current_track];
     }
 }

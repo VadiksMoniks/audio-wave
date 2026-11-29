@@ -11,7 +11,7 @@ MainWindow::MainWindow(QWidget *parent)
     setWindowFlags(Qt::MSWindowsFixedSizeDialogHint);
     setFixedSize(width(), height());
     this->setWindowTitle("WAVe");
-
+    watcher.addPath("./music");
     p.q.fillQueue("./music");
 
     updateList();
@@ -26,6 +26,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->PrevBtn, &QPushButton::clicked, this, &MainWindow::handlePrevButtonPush);
     connect(ui->repeatBtn, &QPushButton::clicked, this, &MainWindow::hanleRepeatleButtonPush);
     connect(ui->shuffleBtn, &QPushButton::clicked, this, &MainWindow::hanleShuffleButtonPush);
+
+    connect(&watcher, &QFileSystemWatcher::directoryChanged, this, &MainWindow::updateQueue);
 
     connect(ui->audioSlider, &QSlider::sliderMoved, this, [this](int val){
         p.get_slider_position(val);
@@ -101,16 +103,17 @@ void MainWindow::setTrack(const int& position)
         p.setTrack(position + 1);
     }
 
-    ui->trackName->setText(QString::fromStdString(p.q.getCurrentTrackName()));
-    ui->trackArtist->setText(QString::fromStdString(p.q.getCurrentTrackArtist()));
+    const Track* t = p.q.getCurrentTrack();
+    ui->trackName->setText(QString::fromStdString(t->track_name));
+    ui->trackArtist->setText(QString::fromStdString(t->track_artist));
     ui->audioSlider->setRange(0, 100);
 
     ui->total_time->setText(QString::fromStdString(p.count_total_time()));
 
-    std::string apic = p.q.getCurrentTrackApic();
-    if(!apic.empty())
+    //std::string apic = p.q.getCurrentTrackApic();
+    if(!t->apic.empty())
     {
-        QByteArray byteArray(reinterpret_cast<const char*>(apic.data()), apic.length());
+        QByteArray byteArray(reinterpret_cast<const char*>(t->apic.data()), t->apic.length());
         QImage img;
         img.loadFromData(byteArray);
         QPixmap pixmap = QPixmap::fromImage(img);
@@ -246,4 +249,14 @@ void MainWindow::setNextTrack()
 
     QListWidgetItem* item = ui->listWidget->item(p.q.currentIndex());
     ui->listWidget->setCurrentItem(item);
+}
+
+void MainWindow::updateQueue()
+{
+    /**
+     *
+     * add logic for refilling queue
+     */
+    p.q.fillQueue();
+    updateList();
 }

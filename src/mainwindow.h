@@ -4,6 +4,7 @@
 #include "Core/Player.hpp"
 #include <QMainWindow>
 #include "Common/types.h"
+#include <QFileSystemWatcher>
 
 /**
 *@todo СДЕЛАТЬ ВЫБОР ДИРЕКТОРИИ С ПЕСНЯМИ И КАК-ТО ПОФИКСИТЬ МОМЕНТ, ЕСЛИ ПАПКА НЕ СОДЕРЖИТ ТРЕКОВ, ТОЖЕ СООБЩЕНИЕ КИДАТЬ
@@ -34,6 +35,7 @@ private:
     Ui::MainWindow *ui;
 
     Core::Player p;
+    QFileSystemWatcher watcher;
 
 private slots:
     void handlePlayButtonPush();
@@ -44,5 +46,6 @@ private slots:
     void onTimeChanged(const std::string& current_time);
     void onProgressChanged(u32 currentBytes, u32 totalBytes);
     void setNextTrack();
+    void updateQueue();//rename to update list mb or sthg like that
 };
 #endif // MAINWINDOW_H
