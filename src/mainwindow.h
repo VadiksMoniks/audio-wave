@@ -36,6 +36,7 @@ private:
 
     Core::Player p;
     QFileSystemWatcher watcher;
+    bool trackList = true;
 
 private slots:
     void handlePlayButtonPush();

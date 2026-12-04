@@ -1,21 +1,20 @@
-#include "PlayerQueue.hpp"
+#include "Playlist.hpp"
 #include <fstream>
 #include "Libraries/ID3Reader.hpp"
 #include "Libraries/RIFFReader.hpp"
 //#include <algorithm>
 
 namespace Core{
-    void PlayerQueue::fillQueue(const std::string& entry)
+    void Playlist::fillQueue(const std::string& entry)
     {
         track_queue.clear();
         std::vector<u8> inner_buffer;
-        std::ifstream file;
-        std::string name = "";
-        std::string artist = "";
-        std::string apic = "";
 
         for(const auto& it : std::filesystem::directory_iterator(entry))
         {
+            Track t;
+            std::ifstream file;
+
             inner_buffer.resize(std::filesystem::file_size(it));
             file.open(it.path(), std::ios_base::binary);
             file.read((char*)inner_buffer.data(), inner_buffer.size());
@@ -25,38 +24,40 @@ namespace Core{
 
                 Libraries::ID3Reader reader((void*)inner_buffer.data(), inner_buffer.size());
 
-                if(reader.read_buf_trackName((void*)inner_buffer.data(), name) == 0)
-                    name = std::filesystem::path(it).stem().string();
-                if(reader.read_buf_artist((void*)inner_buffer.data(), artist) == 0)
-                    artist = "Unknown";
-                if(reader.read_buf_apic((void*)inner_buffer.data(), apic) == 0)
-                    apic = "";
+                if(reader.read_buf_trackName((void*)inner_buffer.data(), t.track_name) == 0)
+                    t.track_name = std::filesystem::path(it).stem().string();
+                if(reader.read_buf_artist((void*)inner_buffer.data(), t.track_artist) == 0)
+                    t.track_artist = "Unknown";
+                if(reader.read_buf_apic((void*)inner_buffer.data(), t.apic) == 0)
+                    t.apic = "";
 
-                fitString(name);
-                fitString(artist);
+                fitString(t.track_name);
+                fitString(t.track_artist);
+                t.path_to_track = std::filesystem::path(it);
 
-                track_queue.push_back({name, artist, apic, std::filesystem::path(it)});
+                track_queue.push_back(t);
             }
             else if(std::filesystem::is_regular_file(it) && std::filesystem::path(it).extension() == ".wav")
             {
                 Libraries::RIFFReader reader(inner_buffer.size());
-                if(reader.read_buf_trackName((void*)inner_buffer.data(), name) == 0)
-                    name = std::filesystem::path(it).stem().string();
-                if(reader.read_buf_artist((void*)inner_buffer.data(), artist) == 0)
-                    artist = "Unknown";
+                if(reader.read_buf_trackName((void*)inner_buffer.data(), t.track_name) == 0)
+                    t.track_name = std::filesystem::path(it).stem().string();
+                if(reader.read_buf_artist((void*)inner_buffer.data(), t.track_artist) == 0)
+                    t.track_artist = "Unknown";
 
-                apic = "";
-                fitString(name);
-                fitString(artist);
+                t.apic = "";
+                fitString(t.track_name);
+                fitString(t.track_artist);
+                t.path_to_track = std::filesystem::path(it);
 
-                track_queue.push_back({name, artist, apic, std::filesystem::path(it)});
+                track_queue.push_back(t);
             }
             else if(std::filesystem::is_directory(it))
             {
                 fillQueue(entry + '/' + std::filesystem::path(it).filename().string());
             }
             inner_buffer.clear();
-            file.clear();
+            //file.clear();
         }
 
         /*sort(track_queue.begin(), track_queue.end(), [](const Track& t1, const Track& t2){
@@ -64,12 +65,12 @@ namespace Core{
         });*/
     }
 
-    u64 PlayerQueue::currentIndex()
+    u64 Playlist::currentIndex()
     {
         return current_track;
     }
 
-    void PlayerQueue::setCurrentTrack(const int& position)
+    void Playlist::setCurrentTrack(const int& position)
     {
         if(position >= 0 && position < track_queue.size())
         {
@@ -80,7 +81,7 @@ namespace Core{
         }
     }
 
-    void PlayerQueue::nextTrack(const int& position)
+    void Playlist::nextTrack(const int& position)
     {
 
         if(position < 0)
@@ -103,18 +104,18 @@ namespace Core{
         }
     }
 
-    int PlayerQueue::setRandomTrack()
+    int Playlist::setRandomTrack()
     {
         std::uniform_int_distribution<int> dist(0, track_queue.size()-1);
         return dist(gen);
     }
 
-    std::filesystem::path PlayerQueue::selectTrack()
+    std::filesystem::path Playlist::selectTrack()
     {
         return track_queue[current_track].path_to_track;
     }
 
-    void PlayerQueue::fitString(std::string& string)
+    void Playlist::fitString(std::string& string)
     {
         int size = 0;
         for(int i = 0; i < string.length(); ++i)
@@ -139,7 +140,7 @@ namespace Core{
         }
     }
 
-     const struct Track* PlayerQueue::getCurrentTrack()
+     const struct Track* Playlist::getCurrentTrack()
     {
         return &track_queue[current_track];
     }

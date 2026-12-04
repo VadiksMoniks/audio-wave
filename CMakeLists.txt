@@ -21,16 +21,16 @@ set(PROJECT_SOURCES
     src/main.cpp
     src/mainwindow.cpp
     src/mainwindow.h
-    src/mainwindow.ui
+    #src/mainwindow.ui
+    mainwindow.ui
 
     # Core
     src/Core/Player.cpp
     src/Core/Player.hpp
-    src/Core/PlayerQueue.cpp
-    src/Core/PlayerQueue.hpp
+    src/Core/Playlist.cpp
+    src/Core/Playlist.hpp
     src/Core/Handler.cpp
     src/Core/Handler.hpp
-    src/Core/TrackInfo.hpp
     src/Core/PlayerState.hpp
 
     # SoundSys

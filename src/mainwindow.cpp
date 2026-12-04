@@ -2,9 +2,7 @@
 #include "../ui_mainwindow.h"
 #include <QMessageBox>
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
     //disable resizing window
@@ -49,11 +47,26 @@ MainWindow::MainWindow(QWidget *parent)
     connect(&p, &Core::Player::currentTime, this, &MainWindow::onTimeChanged);
     connect(&p, &Core::Player::currentProgress, this, &MainWindow::onProgressChanged);
     connect(&p, &Core::Player::trackEnded, this, &MainWindow::setNextTrack);
+
+    ui->frame->setFrameShape(QFrame::NoFrame); //делает фрейм прозрачным
+    connect(ui->trackListBtn, &QPushButton::clicked, this, [this](){
+        if(trackList)
+        {
+            ui->listWidget->hide();
+            trackList = !trackList;
+            ui->frame->move(170, 20);
+        }
+        else{
+            ui->listWidget->show();
+            trackList = !trackList;
+            ui->frame->move(300, 20);
+        }
+    });
 }
 
 MainWindow::~MainWindow()
 {
-    p.~Player();
+    //p.~Player();
     delete ui;
 }
 
@@ -253,10 +266,6 @@ void MainWindow::setNextTrack()
 
 void MainWindow::updateQueue()
 {
-    /**
-     *
-     * add logic for refilling queue
-     */
     p.q.fillQueue();
     updateList();
 }

@@ -15,7 +15,7 @@ struct Track
 };
 
 namespace Core{
-    class PlayerQueue
+    class Playlist
     {
         u64 current_track = 0;
         std::mt19937 gen;
@@ -24,7 +24,7 @@ namespace Core{
         public:
             std::vector<Track> track_queue;
 
-            PlayerQueue() : gen(std::random_device{}()){};
+            Playlist() : gen(std::random_device{}()){};
             void fillQueue(const std::string& entry = "music");
             void printQueue();
             void setCurrentTrack(const int& position);

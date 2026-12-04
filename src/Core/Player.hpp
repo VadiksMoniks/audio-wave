@@ -5,7 +5,7 @@
 #include <atomic>
 #include <mutex>
 #include "Core/Handler.hpp"
-#include "Core/PlayerQueue.hpp"
+#include "Core/Playlist.hpp"
 #include "Core/PlayerState.hpp"
 #include "SoundSys/AudioPlayer.hpp"
 #include "SoundSys/IAudioDecoder.hpp"
@@ -47,7 +47,7 @@ namespace Core{
         //std::string get_track_artist();
         //std::string get_apic();
         //ПЕРЕДЕЛАТЬ
-        PlayerQueue q;
+        Playlist q;
         MODE get_current_mode();
 
     private:
