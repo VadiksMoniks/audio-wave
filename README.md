@@ -17,9 +17,9 @@ Simple C++ audio player to play music
 **!This project uses QT, so you need it to build and run the project**
 
 ### Setup:
-You can just donwload an archived application and run it on your pc(for now supports only Windows)
-Don't forget to add songs into `music` folder so you can see the playlist inside the app
-I'll be glad to see your oppinion, feedback or critique
+- You can just donwload an archived application and run it on your pc(for now supports only Windows)
+- Don't forget to add songs into `music` folder so you can see the playlist inside the app
+- I'll be glad to see your oppinion, get feedback or critique
 <!--- Download this project via git `git clone https://github.com/VadiksMoniks/audio-wave` or just by copying files.
 - Then go to https://github.com/lieff/minimp3 and download `minimp3_ex.h` and `minimp3.h`
 - You also need to download **SDL2** library
@@ -28,4 +28,4 @@ I'll be glad to see your oppinion, feedback or critique
 - **Now go inside`build` folder and look for `music` folder. Add here music files to listhen to them** -->
 
 ## **How it looks like**
-![Screenshot](screen1.png)
+![Screenshot](screen2.png)
