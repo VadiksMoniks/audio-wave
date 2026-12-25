@@ -42,8 +42,6 @@ private slots:
     void handlePlayButtonPush();
     void handlePrevButtonPush();
     void handleNextButtonPush();
-    void hanleRepeatleButtonPush();
-    void hanleShuffleButtonPush();
     void onTimeChanged(const std::string& current_time);
     void onProgressChanged(u32 currentBytes, u32 totalBytes);
     void setNextTrack();

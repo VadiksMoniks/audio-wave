@@ -2,6 +2,10 @@
 
 Simple C++ audio player to play music
 
+![Screenshot](screen1.png)
+
+
+![Screenshot](screen2.png)
 ---
 
 ## **Key Features**
@@ -9,23 +13,36 @@ Simple C++ audio player to play music
 - Supports .wav and .mp3
 - Repeat and Shuffle modes
 - Reading id3 tags from .mp3
+- Automaticaly updating playlist after adding or removing songs from `music` folder
+- Hiding playlist
 
 ---
 
-## **Usage**
+## Quick Start (Windows)
 
-**!This project uses QT, so you need it to build and run the project**
+Last builded version is currently available for Windows only.
 
-### Setup:
-- You can just donwload an archived application and run it on your pc(for now supports only Windows)
-- Don't forget to add songs into `music` folder so you can see the playlist inside the app
-- I'll be glad to see your oppinion, get feedback or critique
-<!--- Download this project via git `git clone https://github.com/VadiksMoniks/audio-wave` or just by copying files.
-- Then go to https://github.com/lieff/minimp3 and download `minimp3_ex.h` and `minimp3.h`
-- You also need to download **SDL2** library
-- After instaling SDL2 change `CMake.txt` on line 15. Enter your path to this lib
-- After all you can build the project
-- **Now go inside`build` folder and look for `music` folder. Add here music files to listhen to them** -->
+1. Download the application archive and extract it.
+2. Add your songs to the `music` folder so they appear in the playlist.
+3. Run the application.
 
-## **How it looks like**
-![Screenshot](screen2.png)
+## Building from Source
+
+### Dependencies
+
+| Library | Purpose / files | Source |
+|---------|-----------------|--------|
+| Qt 6| Required to build and run the project | [qt.io](https://www.qt.io/download) |
+| SDL2 | Audio library | [libsdl.org](https://www.libsdl.org/) |
+| minimp3 | `minimp3.h`, `minimp3_ex.h` | [lieff/minimp3](https://github.com/lieff/minimp3) |
+
+### Steps
+
+1. Clone or download this repository.
+2. Download `minimp3.h` and `minimp3_ex.h` and add them into `Libraries` folder inside this project.
+3. Install Qt and SDL2.
+4. Set the path to SDL2 in `CMakeLists.txt` (line 13).
+
+## Feedback
+
+I'd be glad to hear your opinion. Feedback and critique are welcome!

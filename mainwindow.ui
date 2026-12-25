@@ -42,6 +42,9 @@
       <height>25</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
     <property name="text">
      <string>...</string>
     </property>
@@ -109,6 +112,9 @@ QPushButton:pressed {
        <height>16</height>
       </rect>
      </property>
+     <property name="styleSheet">
+      <string notr="true">color: #FFFFFF;</string>
+     </property>
      <property name="text">
       <string>0:0</string>
      </property>
@@ -137,9 +143,8 @@ QPushButton:hover {
 	background-color: rgba(255, 255, 255, 120);
 }
 
-QPushButton:pressed {
-    color: #aaaaaa;
-	background-color: rgba(255, 255, 255, 120);
+QPushButton:checked {
+    background-color: #8D8D8D;
 }</string>
      </property>
      <property name="text">
@@ -209,6 +214,9 @@ QPushButton:pressed {
        <height>16</height>
       </rect>
      </property>
+     <property name="styleSheet">
+      <string notr="true">color: #FFFFFF;</string>
+     </property>
      <property name="text">
       <string>0:0</string>
      </property>
@@ -273,9 +281,8 @@ QPushButton:hover {
 	background-color: rgba(255, 255, 255, 120);
 }
 
-QPushButton:pressed {
-    color: #aaaaaa;
-	background-color: rgba(255, 255, 255, 120);
+QPushButton:checked {
+    background-color: #8D8D8D;
 }</string>
      </property>
      <property name="text">
@@ -298,7 +305,7 @@ QPushButton:pressed {
       <string notr="true">font-size: 15px;
 padding: 2px;
 qproperty-alignment: 'AlignCenter';
-color: #ffffff;</string>
+color: #FFFFFF;</string>
      </property>
      <property name="text">
       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; color:#ffffff;&quot;&gt;Track Name&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -377,7 +384,7 @@ border-radius: 10px;</string>
      <property name="styleSheet">
       <string notr="true">qproperty-alignment: 'AlignCenter';
 padding: 2px;
-color: #ffffff;</string>
+color: #FFFFFF;</string>
      </property>
      <property name="text">
       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; color:#ffffff;&quot;&gt;Unknown Artist&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>

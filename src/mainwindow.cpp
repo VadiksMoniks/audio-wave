@@ -22,8 +22,19 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
     connect(ui->PlayBtn, &QPushButton::clicked, this, &MainWindow::handlePlayButtonPush);
     connect(ui->NextBtn, &QPushButton::clicked, this, &MainWindow::handleNextButtonPush);
     connect(ui->PrevBtn, &QPushButton::clicked, this, &MainWindow::handlePrevButtonPush);
-    connect(ui->repeatBtn, &QPushButton::clicked, this, &MainWindow::hanleRepeatleButtonPush);
-    connect(ui->shuffleBtn, &QPushButton::clicked, this, &MainWindow::hanleShuffleButtonPush);
+
+    ui->repeatBtn->setCheckable(true);
+    ui->shuffleBtn->setCheckable(true);
+    connect(ui->repeatBtn, &QPushButton::clicked, this, [this](){
+        p.set_mode(Core::MODE::REPEAT);
+        ui->repeatBtn->setChecked(p.get_current_mode() == Core::MODE::REPEAT);
+        ui->shuffleBtn->setChecked(p.get_current_mode() == Core::MODE::SHUFFLE);
+    });
+    connect(ui->shuffleBtn, &QPushButton::clicked, this, [this](){
+        p.set_mode(Core::MODE::SHUFFLE);
+        ui->repeatBtn->setChecked(p.get_current_mode() == Core::MODE::REPEAT);
+        ui->shuffleBtn->setChecked(p.get_current_mode() == Core::MODE::SHUFFLE);
+    });
 
     connect(&watcher, &QFileSystemWatcher::directoryChanged, this, &MainWindow::updateQueue);
 
@@ -223,31 +234,6 @@ void MainWindow::handleNextButtonPush()
 
     QListWidgetItem* item = ui->listWidget->item(p.q.currentIndex());
     ui->listWidget->setCurrentItem(item);
-}
-void MainWindow::hanleRepeatleButtonPush()
-{
-    p.set_mode(Core::MODE::REPEAT);
-    if(p.get_current_mode() == Core::MODE::REPEAT)
-    {
-        ui->repeatBtn->setStyleSheet("background-color: #0b77cf");
-        ui->shuffleBtn->setStyleSheet("background-color: #4b4b4b");
-    }
-    else{
-        ui->repeatBtn->setStyleSheet("background-color: #4b4b4b");
-    }
-}
-
-void MainWindow::hanleShuffleButtonPush()
-{
-    p.set_mode(Core::MODE::SHUFFLE);
-    if(p.get_current_mode() == Core::MODE::SHUFFLE)
-    {
-        ui->shuffleBtn->setStyleSheet("background-color: #0b77cf");
-        ui->repeatBtn->setStyleSheet("background-color: #4b4b4b");
-    }
-    else{
-        ui->shuffleBtn->setStyleSheet("background-color: #4b4b4b");
-    }
 }
 
 void MainWindow::setNextTrack()
