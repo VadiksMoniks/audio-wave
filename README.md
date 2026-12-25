@@ -10,7 +10,6 @@ Simple C++ audio player to play music
   <img src="screen1.png" width="45%">
   <img src="screen2.png" width="45%">
 </p>
----
 
 ## **Key Features**
 - You can use it as desktop player to play music
@@ -26,6 +25,7 @@ Simple C++ audio player to play music
 ## Quick Start (Windows)
 
 Last builded version is currently available for Windows only.
+https://github.com/VadiksMoniks/audio-wave/releases/tag/v1.1.0
 
 1. Download the application archive and extract it.
 2. Add your songs to the `music` folder so they appear in the playlist.
