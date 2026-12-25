@@ -322,27 +322,56 @@ color: #FFFFFF;</string>
      </property>
      <property name="styleSheet">
       <string notr="true">QSlider::groove:horizontal {
-    height: 12px;                 /* толщина полосы */
-    background: #555555;          /* тёмно-серый цвет */
-    border-radius: 6px;           /* скругление краёв */
+    height: 10px;                 /* толщина полосы */
+    background: #555555;
+    border-radius: 5px;           /* половина толщины */
 }
 
 QSlider::handle:horizontal {
-    width: 0px;                   /* убираем видимый круг */
-    height: 0px;
-    margin: 0px;
-    background: transparent;       /* на всякий случай */
+    width: 16px;                  /* диаметр кружка */
+    margin: -3px 0;               /* 10 + 3 + 3 = 16px по высоте */
+    border-radius: 8px;           /* половина диаметра */
+    background: #ADACAC;          /* цвет кружка */
+}
+
+QSlider::handle:horizontal:hover {
+    background: #dddddd;          /* подсветка при наведении */
 }
 
 QSlider::sub-page:horizontal {
-    background: #777777;          /* цвет заполненной части */
+    background: #777777;          /* заполненная часть */
+    border-radius: 5px;
+}
+
+QSlider::add-page:horizontal {
+    background: #555555;          /* оставшаяся часть */
+    border-radius: 5px;
+}
+
+/*
+QSlider::groove:horizontal {
+    height: 12px;                 
+    background: #555555;         
+    border-radius: 6px;          
+}
+
+QSlider::handle:horizontal {
+    width: 0px;                 
+    height: 0px;
+    margin: 0px;
+    background: transparent;      
+}
+
+QSlider::sub-page:horizontal {
+    background: #777777;          
     border-radius: 6px;
 }
 
 QSlider::add-page:horizontal {
-    background: #555555;          /* цвет оставшейся части */
+    background: #555555;          
     border-radius: 6px;
-}</string>
+}
+*/</string>
      </property>
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
