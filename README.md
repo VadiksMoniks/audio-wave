@@ -2,10 +2,14 @@
 
 Simple C++ audio player to play music
 
-![Screenshot](screen1.png)
+<!--![Screenshot](screen1.png)
 
 
-![Screenshot](screen2.png)
+![Screenshot](screen2.png)-->
+<p align="center">
+  <img src="screen1.png" width="45%">
+  <img src="screen2.png" width="45%">
+</p>
 ---
 
 ## **Key Features**
