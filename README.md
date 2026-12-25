@@ -15,6 +15,7 @@ Simple C++ audio player to play music
 - Reading id3 tags from .mp3
 - Automaticaly updating playlist after adding or removing songs from `music` folder
 - Hiding playlist
+- Volume level control
 
 ---
 
