@@ -82,11 +82,6 @@ namespace Core{
         }
     }
 
-    /*std::string Player::get_apic()
-    {
-        return info.apic;
-    }*/
-
     void Player::get_slider_position(const int& value)
     {
         pause();

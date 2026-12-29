@@ -5,11 +5,9 @@
 #include <QMainWindow>
 #include "Common/types.h"
 #include <QFileSystemWatcher>
+#include <QApplication>
+#include <QKeyEvent>
 
-/**
-*@todo СДЕЛАТЬ ВЫБОР ДИРЕКТОРИИ С ПЕСНЯМИ И КАК-ТО ПОФИКСИТЬ МОМЕНТ, ЕСЛИ ПАПКА НЕ СОДЕРЖИТ ТРЕКОВ, ТОЖЕ СООБЩЕНИЕ КИДАТЬ
-*@todo REPEAT ?SHUFFLE?
-*/
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -37,6 +35,10 @@ private:
     Core::Player p;
     QFileSystemWatcher watcher;
     bool trackList = true;
+
+protected:
+    //void keyPressEvent(QKeyEvent *event) override;
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
 private slots:
     void handlePlayButtonPush();

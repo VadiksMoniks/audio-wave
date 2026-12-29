@@ -5,7 +5,7 @@ namespace Core{
         PLAYING = 0,
         PAUSED  = 1,
         STOPPED = 2,
-        ENDED   = 3,
-        EXIT    = 4,
+        //ENDED   = 3,
+        //EXIT    = 4,
     };
 }

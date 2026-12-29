@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <fstream>
 #include "Common/types.h"
+#include <vector>
 
 namespace SoundSys{
     class WAVFormat : public IAudioDecoder
@@ -14,6 +15,7 @@ namespace SoundSys{
         u32 dataChunk_start_position = 0;
         u32 dataChunk_size = 0;
         u32 current_position;
+        std::vector<u8> inner_buffer;
 
         void readChar(char* buffer, u32 size_to_read);
         void readU16(u16& buffer);

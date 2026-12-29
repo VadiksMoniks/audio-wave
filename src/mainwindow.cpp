@@ -39,10 +39,12 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
     connect(&watcher, &QFileSystemWatcher::directoryChanged, this, &MainWindow::updateQueue);
 
     connect(ui->audioSlider, &QSlider::sliderMoved, this, [this](int val){
-        p.get_slider_position(val);
+        if(p.get_current_state() != Core::PlayerState::STOPPED)
+            p.get_slider_position(val);
     });
     connect(ui->audioSlider, &QSlider::sliderReleased, this, [this](){
-        p.play();
+        if(p.get_current_state() != Core::PlayerState::STOPPED)
+            p.play();
     });
 
     connect(ui->volumeSlider, &QSlider::valueChanged, this, [this](int val){
@@ -73,12 +75,52 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
             ui->frame->move(300, 20);
         }
     });
+
+    qApp->installEventFilter(this);
 }
 
 MainWindow::~MainWindow()
 {
     //p.~Player();
     delete ui;
+}
+
+bool MainWindow::eventFilter(QObject *obj, QEvent *event)
+{
+    if (event->type() == QEvent::KeyPress && this->isActiveWindow()) {
+        auto *keyEvent = static_cast<QKeyEvent *>(event);
+
+        switch (keyEvent->key()) {
+        case Qt::Key_Space:
+            this->handlePlayButtonPush();
+            return true;
+        case Qt::Key_R:
+            p.set_mode(Core::MODE::REPEAT);
+            ui->repeatBtn->setChecked(p.get_current_mode() == Core::MODE::REPEAT);
+            ui->shuffleBtn->setChecked(p.get_current_mode() == Core::MODE::SHUFFLE);
+            return true;
+        case Qt::Key_S:
+            p.set_mode(Core::MODE::SHUFFLE);
+            ui->repeatBtn->setChecked(p.get_current_mode() == Core::MODE::REPEAT);
+            ui->shuffleBtn->setChecked(p.get_current_mode() == Core::MODE::SHUFFLE);
+            return true;
+        case Qt::Key_Up:
+            ui->volumeSlider->setValue(ui->volumeSlider->value() + 5);
+            return true;
+        case Qt::Key_Down:
+            ui->volumeSlider->setValue(ui->volumeSlider->value() - 5);
+            return true;
+        case Qt::Key_M:
+            if(ui->volumeSlider->value() > 0)
+                ui->volumeSlider->setValue(ui->volumeSlider->minimum());
+            else
+                ui->volumeSlider->setValue(ui->volumeSlider->maximum());
+        default:
+            break;
+        }
+    }
+
+    return QMainWindow::eventFilter(obj, event);
 }
 
 void MainWindow::updateList()
@@ -130,7 +172,7 @@ void MainWindow::setTrack(const int& position)
     const Track* t = p.q.getCurrentTrack();
     ui->trackName->setText(QString::fromStdString(t->track_name));
     ui->trackArtist->setText(QString::fromStdString(t->track_artist));
-    ui->audioSlider->setRange(0, 100);
+   // ui->audioSlider->setRange(0, 100);
 
     ui->total_time->setText(QString::fromStdString(p.count_total_time()));
 
@@ -201,7 +243,7 @@ void MainWindow::onProgressChanged(u32 currentBytes, u32 totalBytes)
  */
 void MainWindow::handlePlayButtonPush()//ПЕРЕДЕЛАТЬ
 {
-    if(p.get_current_state() == Core::PlayerState::STOPPED)
+    if(p.get_current_state() == Core::PlayerState::STOPPED && p.q.empty() != true)
     {
         setTrack(0);
     }

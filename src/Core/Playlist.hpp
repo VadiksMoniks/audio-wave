@@ -22,7 +22,7 @@ namespace Core{
         void fitString(std::string& string);
 
         public:
-            std::vector<Track> track_queue;
+            std::vector<Track> track_queue;//ПЕРЕДЕЛАТЬ ПОД ПРИВАТНОЕ ПОЛЕ
 
             Playlist() : gen(std::random_device{}()){};
             void fillQueue(const std::string& entry = "music");
@@ -33,5 +33,6 @@ namespace Core{
             u64 currentIndex();
             std::filesystem::path selectTrack();
             const struct Track* getCurrentTrack();
+            bool empty();
     };
 }

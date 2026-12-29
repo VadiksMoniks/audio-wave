@@ -166,6 +166,9 @@ QPushButton:checked {
      <property name="styleSheet">
       <string notr="true">QSlider::groove:horizontal { height: 12px; /* толщина полосы */ background: #555555; /* тёмно-серый цвет */ border-radius: 6px; /* скругление краёв */ } QSlider::sub-page:horizontal { background: #777777; /* цвет заполненной части */ border-radius: 6px; } QSlider::add-page:horizontal { background: #555555; /* цвет оставшейся части */ border-radius: 6px; }</string>
      </property>
+     <property name="maximum">
+      <number>100</number>
+     </property>
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>
@@ -372,6 +375,9 @@ QSlider::add-page:horizontal {
     border-radius: 6px;
 }
 */</string>
+     </property>
+     <property name="maximum">
+      <number>100</number>
      </property>
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>

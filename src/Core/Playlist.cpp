@@ -16,6 +16,7 @@ namespace Core{
             std::ifstream file;
 
             inner_buffer.resize(std::filesystem::file_size(it));
+
             file.open(it.path(), std::ios_base::binary);
             file.read((char*)inner_buffer.data(), inner_buffer.size());
             file.close();
@@ -63,6 +64,11 @@ namespace Core{
         /*sort(track_queue.begin(), track_queue.end(), [](const Track& t1, const Track& t2){
             return t1.track_name < t2.track_name;
         });*/
+    }
+
+    bool Playlist::empty()
+    {
+        return track_queue.empty();
     }
 
     u64 Playlist::currentIndex()

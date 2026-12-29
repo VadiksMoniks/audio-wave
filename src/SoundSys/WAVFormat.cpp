@@ -4,12 +4,19 @@ namespace SoundSys{
     WAVFormat::WAVFormat(const std::filesystem::path& path)
     {
         file.open(path, std::ios_base::binary);
+
+        if (!file)
+            throw std::runtime_error("Can't open file\n");
+
+        file.seekg(0, file.end);
+        inner_buffer.resize(file.tellg());
+        file.seekg(0, file.beg);
+        file.read((char*)inner_buffer.data(), inner_buffer.size());
     }
 
     WAVFormat::~WAVFormat()
     {
-        if(file.is_open())
-            file.close();
+
     }
 
     Core::SDL_Config WAVFormat::open()
@@ -44,14 +51,14 @@ namespace SoundSys{
         if(std::strncmp(format, "WAVE", 4) != 0)
             throw std::runtime_error("Wrong format of file\n");
 
-        std::streampos eof = file.tellg() + static_cast<std::streamoff>(totaDataChunkSize);
-        std::streamoff min_chunk_size = 8;
+        u64 eof = current_position + totaDataChunkSize;
+        u64 min_chunk_size = 8;
         //ЧТОБЫ ЦИКЛ ТОЧНО ПРЕКРАЩАЛСЯ, ЕСЛИ ДАННЫХ ОСТАЛОСЬ МЕНЬШЕ ЧЕМ 8(chunkName, chunkSize)
-        while(file.tellg() + min_chunk_size < eof)
+        while(current_position + min_chunk_size < eof)
         {
             this->readChar(subchunkId, 4);
             this->readU32(subchunkSize);
-            u32 endOfChunk = file.tellg() + static_cast<std::streamoff>(subchunkSize + subchunkSize % 2);
+            u32 endOfChunk = current_position + (subchunkSize + subchunkSize % 2);
 
             if(strncmp(subchunkId, "fmt ", 4) == 0)
             {
@@ -64,36 +71,11 @@ namespace SoundSys{
             }
             else if(strncmp(subchunkId, "data", 4) == 0)
             {
-                dataChunk_start_position = file.tellg();
+                dataChunk_start_position = current_position;
                 dataChunk_size = subchunkSize;
-                current_position = file.tellg();
             }
-            /*else if(std::strncmp(subchunkId, "LIST", 4) == 0)
-            {   
-                this->readChar(subchunk2Id, 4);//INFO
-                //file.seekg(endOfChunk, std::ios_base::beg);
-                while(file.tellg() < endOfChunk)
-                {
-                    this->readChar(subchunk2Id, 4);
-                    this->readU32(subchunk2Size);
 
-                    std::streamoff next_chunk = file.tellg() + static_cast<std::streamoff>(subchunk2Size + (subchunk2Size % 2));
-
-                    if(strncmp(subchunk2Id, "INAM", 4) == 0)
-                    {
-                        info.name.resize(subchunk2Size);
-                        this->readChar(info.name.data(), subchunk2Size);
-                    }
-                    else if(strncmp(subchunk2Id, "IART", 4) == 0)
-                    {
-                        info.artist.resize(subchunk2Size);
-                        this->readChar(info.artist.data(), subchunk2Size);
-                    }
-
-                    file.seekg(next_chunk, std::ios_base::beg);
-                }
-            }*/
-            file.seekg(endOfChunk, std::ios_base::beg);
+            current_position = endOfChunk;
                 
         }
 
@@ -102,25 +84,23 @@ namespace SoundSys{
             throw std::runtime_error("Broken format\n");
         }
 
-        file.seekg(dataChunk_start_position);
+        current_position = dataChunk_start_position;
         return config;
     }
 
     void WAVFormat::readChar(char* buffer, u32 size_to_read)
-    {
-        file.read((char*)buffer, size_to_read);
-        if(file.gcount() != size_to_read)
-            throw std::runtime_error("Reading error\n");
+    {   
+       std::memcpy(buffer, (char*)inner_buffer.data() + current_position, size_to_read);
+       current_position += size_to_read;
     }
 
     //ТУТ СОБИРАЕТЬСЯ ЧИСЛО ИЗ БАЙТ И ПЕРЕВОРАЧИВАЕТЬСЯ, ЕСЛИ ЭТО BIG-ENDIANES
     void WAVFormat::readU16(u16& buffer)
     {
         u8 tmp_buffer[2];
-        file.read((char*)tmp_buffer, 2);
-        if(file.gcount() != 2)
-            throw std::runtime_error("Reading error\n");
-        
+        std::memcpy((char*)tmp_buffer, (char*)inner_buffer.data() + current_position, 2);
+        current_position += 2;
+
         if(BigEndianess == true)
         {
             buffer = 
@@ -137,10 +117,9 @@ namespace SoundSys{
     void WAVFormat::readU32(u32& buffer)
     {
         u8 tmp_buffer[4];
-        file.read((char*)tmp_buffer, 4);
-        if(file.gcount() != 4)
-            throw std::runtime_error("Reading error\n");
-
+        std::memcpy((char*)tmp_buffer, (char*)inner_buffer.data() + current_position, 4);
+        current_position += 4;
+        
         if(BigEndianess == true)
         {
             buffer = 
@@ -160,16 +139,20 @@ namespace SoundSys{
 
     u32 WAVFormat::readPCM(u8* buffer, const u32 MAX_QUEUE)
     {
+        u32 extracted_bytes;
         if(current_position < dataChunk_size)
         {
             if(current_position + MAX_QUEUE < dataChunk_size){
-                file.read((char*)buffer, MAX_QUEUE);
+                std::memcpy((char*)buffer, (char*)inner_buffer.data() + current_position, MAX_QUEUE);
+                current_position += MAX_QUEUE;
+                extracted_bytes = MAX_QUEUE;
             }
             else{
-                file.read((char*)buffer, dataChunk_size - current_position);
+                std::memcpy((char*)buffer, (char*)inner_buffer.data() + current_position, dataChunk_size - current_position);
+                current_position += dataChunk_size - current_position;
+                extracted_bytes = dataChunk_size - current_position;
             }
-            current_position += file.gcount();
-            return file.gcount();
+            return extracted_bytes;
         }
         else{
             current_position = 0;
@@ -180,8 +163,6 @@ namespace SoundSys{
     void WAVFormat::setPosition(const u32 position)
     {
         current_position = position;
-        file.clear();
-        file.seekg(current_position, std::ios_base::beg);
     }
 
     u32 WAVFormat::getChunkSize() const noexcept
@@ -196,8 +177,6 @@ namespace SoundSys{
 
     void WAVFormat::repeat()
     {
-        file.clear();
         current_position = dataChunk_start_position;
-        file.seekg(dataChunk_start_position, std::ios_base::beg);
     }
 }
